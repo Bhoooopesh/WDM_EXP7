@@ -1,5 +1,7 @@
 ### EX7 Implementation of Link Analysis using HITS Algorithm
-### DATE: 
+### DATE: 30 nov 2026
+### Name: Bhoopesh P
+### Register no.: 212224110013 
 ### AIM: To implement Link Analysis using HITS Algorithm in Python.
 ### Description:
 <div align = "justify">
@@ -34,64 +36,44 @@ in a network of web pages based on the structure of the links between them.
 ### Program:
 
 ```python
+
 import numpy as np
 import matplotlib.pyplot as plt
 
-def hits_algorithm(adjacency_matrix, max_iterations=100, tol=1.0e-6):
-    num_nodes = len(adjacency_matrix)
-    authority_scores = np.ones(num_nodes)
-    hub_scores = np.ones(num_nodes)
-    
-    for i in range(max_iterations):
-        # Authority update
-
-             /*WRITE YOUR CODE HERE
-        
-        # Hub update
-
-             /*WRITE YOUR CODE HERE
-        
-        # Check convergence
-
-             /*WRITE YOUR CODE HERE
-        
-        if authority_diff < tol and hub_diff < tol:
-            break
-        
-        authority_scores = new_authority_scores
-        hub_scores = new_hub_scores
-    
-    return authority_scores, hub_scores
-
-# Example adjacency matrix (replace this with your own data)
-# For simplicity, using a random adjacency matrix
-adj_matrix = np.array([
-    [0, 1, 1],
-    [1, 0, 0],
-    [1, 0, 0]
+a = np.array([
+    [0, 1, 1, 0],
+    [0, 0, 1, 1],
+    [1, 0, 0, 0],
+    [1, 0, 1, 0]
 ])
 
-# Run HITS algorithm
-authority, hub = hits_algorithm(adj_matrix)
-for i in range(len(authority)):
-    print(f"Node {i}: Authority Score = {authority[i]:.4f}, Hub Score = {hub[i]:.4f}")
+hub = np.ones(4)
+auth = np.ones(4)
 
-# bar chart of authority vs hub scores
+for i in range(10):
+    auth = a.T @ hub
+    auth = auth / np.linalg.norm(auth)
 
-nodes = np.arange(len(authority))
-bar_width = 0.35
-plt.figure(figsize=(8, 6))
-plt.bar(nodes - bar_width/2, authority, bar_width, label='Authority', color='blue')
-plt.bar(nodes + bar_width/2, hub, bar_width, label='Hub', color='green')
-plt.xlabel('Node')
-plt.ylabel('Scores')
-plt.title('Authority and Hub Scores for Each Node')
-plt.xticks(nodes, [f'Node {i}' for i in nodes])
+    hub = a @ auth
+    hub = hub / np.linalg.norm(hub)
+
+for i in range(4):
+    print("Node", i)
+    print("Authority:", round(auth[i], 4))
+    print("Hub:", round(hub[i], 4))
+
+plt.bar(range(4), auth, label="Authority")
+plt.bar(range(4), hub, label="Hub")
 plt.legend()
-plt.tight_layout()
 plt.show()
+
 ```
 
 ### Output:
 
+<img width="566" height="280" alt="image" src="https://github.com/user-attachments/assets/8ae79e45-28bc-4228-904a-ebf9f3abf187" />
+<img width="651" height="443" alt="image" src="https://github.com/user-attachments/assets/8c227a20-9c70-4a4c-8ff3-965431898b7d" />
+
+
 ### Result:
+Hence , implementation of Link Analysis using HITS Algorithm in Python has been done successfully.
